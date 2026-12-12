@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Github, Sparkles } from 'lu
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import Navbar from '../components/Navbar';
+import ContactSection from '../components/ContactSection';
 import SectionHeading from '../components/SectionHeading';
 import { capabilities, featuredProjects, profile, socialLinks } from '../data/site';
 
@@ -115,7 +116,7 @@ export default function Home() {
 
       <section className="playground-section section-shell" id="playground"><div className="playground-card"><div><span className="eyebrow">03 / BEYOND THE BRIEF</span><h2>Room for<br /><em>experimentation.</em></h2><p>Small creative builds, interface explorations, and concepts that let me test an idea just because it might lead somewhere interesting.</p><a className="text-link" href="#contact">Explore the playground <ArrowRight size={16} /></a></div><div className="playground-art"><div className="play-card card-one">Aa<span>Type studies</span></div><div className="play-card card-two"><span className="play-sun" /> <span>Visual systems</span></div><div className="play-card card-three">01<span>Experiments</span></div></div></div></section>
 
-      <section className="contact-section section-shell" id="contact"><span className="eyebrow">04 / HAVE SOMETHING IN MIND?</span><h2>Let's make something<br /><em>meaningful.</em></h2><a className="button button-primary" href={`mailto:${profile.email}`}>Start a conversation <ArrowUpRight size={17} /></a><div className="contact-meta"><span className="mono">CURRENTLY OPEN TO COLLABORATIONS</span><span className="mono">{profile.location}</span></div></section>
+      <ContactSection />
     </main>
     <footer className="site-footer section-shell"><a className="brand" href="#home">ARP<span>.</span></a><span className="footer-note">Built with curiosity & a little caffeine.</span><div className="footer-socials">{socialLinks.map((item) => <a key={item.label} href={item.href} target="_blank" rel="noreferrer">{item.label}</a>)}</div><span className="mono copyright">© {new Date().getFullYear()} ABUNESH R P</span></footer>
   </>;

@@ -114,3 +114,87 @@ html{overflow-x:clip}
   .hero-shape,.portrait-spark,.editorial-scroll svg{animation:none}
   .portrait-column{translate:none!important;transition:none}
 }
+
+/* Contact section */
+.contact-page{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:112px;padding-bottom:46px;scroll-margin-top:0;text-align:left}
+.contact-heading{display:grid;grid-template-columns:1fr minmax(260px,.65fr);align-items:end;gap:40px;margin-bottom:38px}
+.contact-heading h2{margin:13px 0 0;font-family:'Space Grotesk',sans-serif;font-size:clamp(48px,6.1vw,76px);font-weight:600;letter-spacing:-.075em;line-height:.98}
+.contact-heading h2 span{color:var(--gold)}
+.contact-heading>p{max-width:390px;justify-self:end;margin:0 0 7px;color:var(--muted);font-size:14px;line-height:1.8;text-align:right}
+.contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.contact-card{position:relative;min-width:0;min-height:430px;padding:34px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(25,42,72,.72),rgba(16,24,39,.94));box-shadow:0 20px 55px rgba(0,0,0,.12);transition:border-color .25s,box-shadow .25s}
+.contact-card:hover{border-color:var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.contact-card-heading h3{margin:10px 0 0;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:500;letter-spacing:-.04em}
+.contact-card-heading .eyebrow{font-size:9px}
+.social-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.social-pill{min-height:43px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;border:1px solid var(--line-strong);border-radius:999px;color:var(--text);font-size:12px;transition:transform .2s,border-color .2s,background .2s,color .2s}
+a.social-pill:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(217,170,70,.08)}
+.social-pill svg{color:var(--gold);transition:transform .2s}
+.social-pill:hover svg{transform:translate(2px,-2px)}
+.social-pill-unavailable{color:var(--muted);border-style:dashed;cursor:default}
+.social-link-pending{color:var(--gold);font-size:11px}
+.social-card-foot{position:absolute;left:34px;right:34px;bottom:29px;display:flex;align-items:end;justify-content:space-between;padding-top:17px;border-top:1px solid var(--line)}
+.social-card-mark{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:600;letter-spacing:-.1em;color:rgba(245,230,184,.82)}
+.social-card-mark span{color:var(--gold)}
+.social-card-foot .mono{font-size:8px;letter-spacing:.1em}
+.form-card{padding:30px 32px}
+.form-card-heading{margin-bottom:20px}
+.form-card-heading h3{font-size:22px}
+.contact-form{display:grid;gap:14px}
+.contact-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact-field{display:grid;gap:7px;min-width:0;color:var(--ivory);font-size:11px;font-weight:500}
+.contact-field input,.contact-field textarea{width:100%;border:1px solid var(--line-strong);border-radius:6px;background:rgba(10,14,23,.34);color:var(--text);font:400 12px/1.5 'Inter',sans-serif;padding:11px 13px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.contact-field input{height:43px}
+.contact-field textarea{min-height:102px;resize:vertical}
+.contact-field input::placeholder,.contact-field textarea::placeholder{color:var(--muted);opacity:.78}
+.contact-field input:focus,.contact-field textarea:focus{border-color:var(--gold);background:rgba(10,14,23,.52);box-shadow:0 0 0 3px rgba(217,170,70,.12)}
+.contact-form-bottom{display:flex;align-items:center;gap:15px;min-height:44px}
+.contact-submit{min-height:43px;display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:0 18px;border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:#0A0E17;font-size:11px;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.contact-submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 22px rgba(217,170,70,.2);background:#e2b957}
+.contact-submit:focus-visible,.social-pill:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+.contact-submit:disabled{opacity:.68;cursor:wait}
+.contact-feedback{display:flex;align-items:flex-start;gap:7px;margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.contact-feedback.success{color:#9CCB91}
+.contact-feedback.error{color:#e5a39b}
+.contact-feedback svg{flex:none;margin-top:1px}
+.contact-config-note{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+.contact-bottomline{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:21px;padding-top:14px;border-top:1px solid var(--line)}
+.contact-bottomline .mono{font-size:8px;letter-spacing:.12em}
+.contact-bottomline-mark{display:flex;align-items:center;gap:7px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.08em}
+.contact-bottomline-mark svg{color:var(--gold)}
+:root[data-theme="light"] .contact-card{background:linear-gradient(145deg,rgba(220,227,238,.88),rgba(255,253,248,.96));box-shadow:0 20px 55px rgba(31,39,53,.07)}
+:root[data-theme="light"] .contact-field input,:root[data-theme="light"] .contact-field textarea{background:rgba(255,253,248,.75);border-color:rgba(25,42,72,.2)}
+:root[data-theme="light"] .contact-field input:focus,:root[data-theme="light"] .contact-field textarea:focus{background:#fffdf8}
+:root[data-theme="light"] .contact-submit{color:#fffdf8}
+@media(max-width:900px){
+  .contact-page{padding-top:105px}
+  .contact-heading{grid-template-columns:1fr minmax(230px,.7fr);gap:24px;margin-bottom:30px}
+  .contact-cards{gap:16px}
+  .contact-card{min-height:410px;padding:26px}
+  .form-card{padding:26px 23px}
+  .social-card-foot{left:26px;right:26px}
+  .contact-form-row{gap:10px}
+}
+@media(max-width:680px){
+  .contact-page{min-height:100svh;padding-top:105px;padding-bottom:44px}
+  .contact-heading{grid-template-columns:1fr;gap:15px;margin-bottom:24px}
+  .contact-heading h2{font-size:clamp(46px,12vw,64px)}
+  .contact-heading>p{justify-self:start;margin:0;font-size:13px;text-align:left}
+  .contact-cards{grid-template-columns:1fr;gap:14px}
+  .contact-card{min-height:270px;padding:25px}
+  .social-card{min-height:245px}
+  .social-card-foot{left:25px;right:25px;bottom:22px}
+  .social-pills{gap:8px;margin-top:22px}
+  .social-pill{min-height:44px;padding-inline:14px}
+  .form-card{padding:24px 21px}
+  .contact-form{gap:13px}
+  .contact-form-row{grid-template-columns:1fr;gap:13px}
+  .contact-field input{height:46px}
+  .contact-field textarea{min-height:112px}
+  .contact-form-bottom{align-items:flex-start;flex-direction:column;gap:10px}
+  .contact-submit{min-height:46px}
+  .contact-bottomline{align-items:flex-start;flex-direction:column;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-card,.social-pill,.social-pill svg,.contact-field input,.contact-field textarea,.contact-submit{transition:none}
+}

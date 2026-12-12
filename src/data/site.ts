@@ -31,3 +31,11 @@ export const socialLinks = [
   { label: 'X / Twitter', href: 'https://x.com/' },
   { label: 'YouTube', href: 'https://youtube.com/' },
 ];
+
+export const contactSocialLinks: { label: string; href: string | null }[] = [
+  { label: 'GitHub', href: profile.github },
+  { label: 'LinkedIn', href: profile.linkedin },
+  { label: 'Instagram', href: null },
+  { label: 'X / Twitter', href: null },
+  { label: 'YouTube', href: null },
+];
