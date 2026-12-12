@@ -22,6 +22,7 @@ npm run preview
 ## Where to edit your content
 - `src/data/site.ts` — name, role, intro, social links, featured projects, skills/capabilities.
 - `public/assets/images/` — add your own portrait and project images.
+- `public/assets/profile/profile.webp` — optional portrait for the Home hero; a branded placeholder appears if it is absent.
 - `public/assets/Abunesh-RP-Resume.pdf` — add your resume using this exact filename, or change `resumeUrl` in `src/data/site.ts`.
 - `src/styles/global.css` — colours, typography, layout, responsive styles.
 
