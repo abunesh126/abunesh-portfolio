@@ -34,6 +34,8 @@ npm test
 ## Contact form setup
 Copy `.env.example` to `.env.local` and provide `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY` from your EmailJS account. Configure the same variables in the production build environment. Vite includes these values in the browser build, so use the EmailJS public key and keep private keys and mailbox credentials out of these variables. The EmailJS template should use `from_name`, `reply_to`, `subject`, and `message`. Restart Vite locally or rebuild in production after updating the values. The form explains when delivery is unavailable and disables sending until configured.
 
+Use a fixed recipient and the authenticated Gmail sender in the EmailJS dashboard. Set Reply-To to `{{reply_to}}` and use escaped template variables in the message body. The form includes a honeypot and a 10-second browser SDK throttle. If your EmailJS plan supports origin restrictions, allow only the local origin used for testing and the approved production origin.
+
 ## Search and sharing
 
 The homepage is the canonical page because it includes the About and Contact content. The existing `/about` route remains accessible. If the production hostname changes, update the canonical, social metadata and structured data in `index.html`, and the URLs in `public/robots.txt` and `public/sitemap.xml`.

@@ -32,6 +32,7 @@ export default function ContactSection() {
     if (!form.reportValidity()) return;
 
     const formData = new FormData(form);
+    if (formData.get('website')) return;
     const name = String(formData.get('name') ?? '').trim();
     const subject = String(formData.get('subject') ?? '').trim();
     const message = String(formData.get('message') ?? '').trim();
@@ -55,14 +56,17 @@ export default function ContactSection() {
           subject,
           message,
         },
-        { publicKey },
+        { publicKey, limitRate: { id: 'portfolio-contact', throttle: 10000 } },
       );
       form.reset();
       setSubmission({ type: 'success', message: 'Thanks for reaching out. Your message has been sent.' });
-    } catch {
+    } catch (error) {
+      const rateLimited = typeof error === 'object' && error !== null && 'status' in error && error.status === 429;
       setSubmission({
         type: 'error',
-        message: 'Your message could not be sent. Please try again or use the GitHub link instead.',
+        message: rateLimited
+          ? 'Message sending is temporarily limited. Please wait and try again.'
+          : 'Your message could not be sent. Please try again or use the GitHub link instead.',
       });
     } finally {
       sending.current = false;
@@ -117,6 +121,9 @@ export default function ContactSection() {
             <h3>Send a message</h3>
           </div>
           <form className="contact-form" onSubmit={handleSubmit} aria-describedby={isEmailConfigured ? undefined : 'contact-fallback'}>
+            <div className="contact-honeypot" aria-hidden="true">
+              <label>Leave this field empty <input name="website" type="text" tabIndex={-1} autoComplete="off" /></label>
+            </div>
             <div className="contact-form-row">
               <label className="contact-field">
                 <span>Name</span>
