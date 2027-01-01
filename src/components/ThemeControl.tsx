@@ -11,7 +11,7 @@ export default function ThemeControl() {
     window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark',
   );
   const presentedMode = mode === 'auto' ? systemMode : mode;
-  const alternatives = choices.filter(({ mode: itemMode }) => itemMode !== presentedMode);
+  const nextTheme = presentedMode === 'dark' ? choices[1] : choices[0];
   useEffect(() => {
     applyTheme(mode);
     localStorage.setItem('arp-theme', mode);
@@ -26,7 +26,10 @@ export default function ThemeControl() {
     return () => media.removeEventListener('change', update);
   }, [mode]);
   return <div className="theme-control" aria-label="Theme selection">
-    <div className="theme-options">{alternatives.map(({ mode: itemMode, label, Icon }) =>
-      <button key={itemMode} type="button" aria-label={`Switch to ${label.toLowerCase()}`} onClick={() => setMode(itemMode)}><Icon size={15} /></button>)}</div>
+    <div className="theme-options">
+      <button type="button" aria-label={`Switch to ${nextTheme.label.toLowerCase()}`} onClick={() => setMode(nextTheme.mode)}>
+        <nextTheme.Icon size={15} aria-hidden="true" />
+      </button>
+    </div>
   </div>;
 }

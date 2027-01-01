@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { achievements, professionalLearning } from '../../data/about';
@@ -13,17 +12,10 @@ export default function AchievementsSection() {
         </div>
       </div>
       <div className="achievement-grid">
-        {achievements.map((achievement, index) => {
+        {achievements.map((achievement) => {
           const Icon = achievement.icon;
           return (
-            <motion.article
-              className="achievement-card"
-              key={achievement.title}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
-            >
+            <article className="achievement-card" key={achievement.title}>
               <Icon className="achievement-icon" size={19} strokeWidth={1.5} aria-hidden="true" />
               <span className="eyebrow achievement-category">{achievement.category}</span>
               <h3>{achievement.title}</h3>
@@ -32,7 +24,7 @@ export default function AchievementsSection() {
                 <time dateTime={achievement.year}>{achievement.year}</time>
               </div>
               <p className="achievement-description">{achievement.description}</p>
-            </motion.article>
+            </article>
           );
         })}
       </div>

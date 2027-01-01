@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abunesh-portfolio.vercel.app/sitemap.xml

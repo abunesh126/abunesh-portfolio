@@ -4,6 +4,7 @@ export const profile = {
   location: 'Coimbatore, India',
   availability: 'Open to software & AI opportunities',
   github: 'https://github.com/Abunesh126',
+  portraitUrl: '/images/Abunesh.jpg',
   resumeUrl: '/resume/Abunesh_RP_20-resume.pdf',
 };
 

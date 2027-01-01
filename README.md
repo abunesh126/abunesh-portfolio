@@ -1,6 +1,6 @@
 # Abunesh R P — Personal Portfolio (Starter)
 
-A lightweight, responsive portfolio foundation built with Vite, React, TypeScript, Motion, and Lenis.
+A responsive editorial portfolio built with Vite, React, TypeScript and Lenis.
 
 ## Requirements
 - Node.js 20.19+ or 22.12+
@@ -26,14 +26,17 @@ npm test
 
 ## Where to edit your content
 - `src/data/site.ts` — name, role, social links, and contact profiles.
-- `src/assets/profile/Abunesh.jpg` — profile photo used in the Home hero.
+- `public/images/Abunesh.jpg` — existing portrait used in the hero, About and social previews.
 - `src/assets/profile/logo.svg` — brand logo used in the Navbar, contact card, and Footer.
 - `public/resume/Abunesh_RP_20-resume.pdf` — downloadable resume linked from the Navbar.
-- `src/data/site.ts` — profile identity and verified social links shown in the Navbar, contact section, and footer.
 - `src/styles/global.css` — colours, typography, layout, responsive styles.
 
 ## Contact form setup
-Copy `.env.example` to `.env.local` and provide `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY` from your EmailJS account. The EmailJS template should use the variables `from_name`, `reply_to`, `subject`, and `message`. Restart Vite after changing environment values. Until all three values are configured, the form clearly reports that sending is unavailable.
+Copy `.env.example` to `.env.local` and provide `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY` from your EmailJS account. Configure the same variables in the production build environment. Vite includes these values in the browser build, so use the EmailJS public key and keep private keys and mailbox credentials out of these variables. The EmailJS template should use `from_name`, `reply_to`, `subject`, and `message`. Restart Vite locally or rebuild in production after updating the values. The form explains when delivery is unavailable and disables sending until configured.
+
+## Search and sharing
+
+The homepage is the canonical page because it includes the About and Contact content. The existing `/about` route remains accessible. If the production hostname changes, update the canonical, social metadata and structured data in `index.html`, and the URLs in `public/robots.txt` and `public/sitemap.xml`.
 
 ## Current scope
 The portfolio has a Home page (`/`), an About page (`/about`) with an introduction and achievement milestones, and a Contact section below the Home hero. The Navbar's Contact link and the legacy `/contact` URL take visitors directly to that section. The Navbar and Footer are shared across the experience.
@@ -41,7 +44,6 @@ The portfolio has a Home page (`/`), an About page (`/about`) with an introducti
 Only verified social-profile links are displayed. Add other profiles to `src/data/site.ts` once their URLs have been confirmed.
 
 ## Design notes
-- Three theme modes: Auto, Dark, and Light. Preference is saved in local storage.
+- The site initially follows the system theme. The light/dark toggle saves the selected theme in local storage.
 - Reduced-motion preferences are respected.
-- The preloader is CSS-based and intentionally brief; it does not load a heavy video.
 - No database, trading backend, e-commerce backend, or unnecessary API routes are included.

@@ -13,7 +13,7 @@ export const aboutContent = {
   outlook:
     'Driven by curiosity and continuous learning, I believe in building meaningful products, embracing challenges and creating my own path.',
   technicalPractice:
-    'Across my work, I use Python, JavaScript and TypeScript with React, Node.js, FastAPI and Flask, and explore AI/ML, SQL, embeddings and vector search.',
+    'I use Python, JavaScript and TypeScript across React interfaces and Node.js, Flask and FastAPI backends. For HydroWatch, I worked with LSTM models and PostgreSQL to monitor water quality. In RARE, I used embeddings and Qdrant vector search to match résumés to roles.',
 };
 
 type Achievement = {
@@ -53,7 +53,7 @@ export const achievements: Achievement[] = [
 ];
 
 export const professionalLearning = {
-  title: 'NPTEL & technical learning',
+  title: 'NPTEL certifications and technical learning',
   description: 'Continuous learning',
   icon: GraduationCap,
 };

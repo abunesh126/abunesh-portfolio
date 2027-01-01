@@ -1,8 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { MotionConfig } from 'motion/react';
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import Lenis from 'lenis';
-import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import About from './pages/About';
@@ -15,14 +13,20 @@ function ScrollExperience() {
   const navigationType = useNavigationType();
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return;
-    const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.9 });
-    lenisRef.current = lenis;
-    let raf = 0;
-    const tick = (time: number) => { lenis.raf(time); raf = requestAnimationFrame(tick); };
-    raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); lenis.destroy(); lenisRef.current = null; };
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      lenisRef.current?.destroy();
+      lenisRef.current = preference.matches
+        ? null
+        : new Lenis({ autoRaf: true, duration: 1.05, smoothWheel: true, wheelMultiplier: 0.9 });
+    };
+    sync();
+    preference.addEventListener('change', sync);
+    return () => {
+      preference.removeEventListener('change', sync);
+      lenisRef.current?.destroy();
+      lenisRef.current = null;
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -48,7 +52,7 @@ function ScrollExperience() {
       }
 
       const sectionId = location.hash
-        ? decodeURIComponent(location.hash.slice(1))
+        ? location.hash.slice(1)
         : location.pathname === '/contact'
           ? 'contact'
           : null;
@@ -56,7 +60,8 @@ function ScrollExperience() {
         const target = document.getElementById(sectionId);
         if (target) {
           const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 70;
-          const scrollOffset = headerHeight + 12;
+          const scrollOffset = headerHeight + (document.querySelector('.site-header')?.getBoundingClientRect().top ?? 0) + 12;
+          if (navigationType === 'PUSH') target.focus({ preventScroll: true });
           if (lenisRef.current) lenisRef.current.scrollTo(target, { offset: -scrollOffset });
           else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - scrollOffset, behavior: 'auto' });
         }
@@ -76,8 +81,7 @@ export default function App() {
   const location = useLocation();
 
   return (
-    <MotionConfig reducedMotion="user">
-      <Preloader />
+    <>
       <ScrollExperience />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
@@ -90,6 +94,6 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-    </MotionConfig>
+    </>
   );
 }

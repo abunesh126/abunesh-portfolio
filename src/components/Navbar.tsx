@@ -5,9 +5,9 @@ import { profile } from '../data/site';
 import brandLogo from '../assets/profile/logo.svg';
 import ThemeControl from './ThemeControl';
 const links = [
-  { label: 'Home', href: '/#home' },
-  { label: 'About', href: '/#about' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Home', id: 'home' },
+  { label: 'About', id: 'about' },
+  { label: 'Contact', id: 'contact' },
 ];
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -21,51 +21,51 @@ export default function Navbar() {
       return;
     }
 
-    const hashSection = location.hash.slice(1);
-    setActiveSection(hashSection || 'home');
-
-    const observedSections = links
-      .map(({ href }) => document.getElementById(href.split('#')[1]))
+    const sections = links
+      .map(({ id }) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
-    const activeLine = (document.querySelector('.site-header')?.getBoundingClientRect().height ?? 70) + 12;
+    const header = document.querySelector('.site-header');
+    const update = () => {
+      const activeLine = (header?.getBoundingClientRect().bottom ?? 70) + 16;
+      const atEnd = window.scrollY > 0
+        && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atEnd
+        ? sections.at(-1)
+        : sections.filter((section) => section.getBoundingClientRect().top <= activeLine).at(-1);
+      setActiveSection(current?.id ?? 'home');
+    };
 
-    const observer = new IntersectionObserver((entries) => {
-      const current = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((first, second) =>
-          Math.abs(first.boundingClientRect.top - activeLine) - Math.abs(second.boundingClientRect.top - activeLine),
-        )[0];
-
-      if (current) setActiveSection(current.target.id);
-    }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
-
-    observedSections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, [location.hash, location.pathname]);
 
   return (
     <>
       <div className="site-header-spacer" aria-hidden="true" />
-      <header className="site-header">
-        <Link className="brand" to="/" aria-label="Abunesh home">
+      <header className="site-header" onKeyDown={(event) => {
+        if (event.key === 'Escape' && open) {
+          setOpen(false);
+          menuButtonRef.current?.focus();
+        }
+      }}>
+        <Link className="brand" to="/" aria-label="Abunesh home" onClick={() => setOpen(false)}>
           <img className="brand-logo" src={brandLogo} alt="" />
         </Link>
         <nav
           id="primary-navigation"
           className={open ? 'nav-links nav-open' : 'nav-links'}
           aria-label="Main navigation"
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') {
-              setOpen(false);
-              menuButtonRef.current?.focus();
-            }
-          }}
         >
           {links.map((link) => (
             <Link
               key={link.label}
-              to={link.href}
-              aria-current={activeSection === link.href.split('#')[1] ? 'location' : undefined}
+              to={`/#${link.id}`}
+              aria-current={activeSection === link.id ? 'location' : undefined}
               onClick={() => setOpen(false)}
             >
               {link.label}
@@ -85,7 +85,10 @@ export default function Navbar() {
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="primary-navigation"
-          onClick={() => setOpen(!open)}
+          onClick={() => {
+            setOpen(!open);
+            if (!open) requestAnimationFrame(() => document.querySelector<HTMLElement>('#primary-navigation a')?.focus());
+          }}
         >
           {open ? <X /> : <Menu />}
         </button>
