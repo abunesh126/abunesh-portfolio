@@ -1,0 +1,59 @@
+{
+  "projectType": "webapp",
+  "setup": [
+    {
+      "command": "npm",
+      "args": ["ci"]
+    }
+  ],
+  "assertions": [
+    {
+      "name": "production-build",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "build"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npm",
+      "args": ["test"],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "home-route-200",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "preview", "--", "--host", "127.0.0.1", "--port", "4173", "--strictPort"],
+      "url": "http://127.0.0.1:4173/",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "about-route-200",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "preview", "--", "--host", "127.0.0.1", "--port", "4173", "--strictPort"],
+      "url": "http://127.0.0.1:4173/about",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "resume-file-200",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "preview", "--", "--host", "127.0.0.1", "--port", "4173", "--strictPort"],
+      "url": "http://127.0.0.1:4173/resume/Abunesh_RP_20-resume.pdf",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import brandLogo from '../assets/profile/logo.svg';
 import { contactSocialLinks } from '../data/site';
 
 type SubmissionState =
@@ -29,7 +30,7 @@ export default function ContactSection() {
     if (!serviceId || !templateId || !publicKey) {
       setSubmission({
         type: 'error',
-        message: 'EmailJS is not configured yet. Add the required VITE_EMAILJS values to your environment to enable sending.',
+        message: 'Message delivery is temporarily unavailable. Please use the GitHub link instead.',
       });
       return;
     }
@@ -52,10 +53,11 @@ export default function ContactSection() {
       );
       form.reset();
       setSubmission({ type: 'success', message: 'Thanks for reaching out. Your message has been sent.' });
-    } catch {
+    } catch (error) {
+      console.error('Contact form delivery failed.', error);
       setSubmission({
         type: 'error',
-        message: 'Your message could not be sent. Please try again in a moment.',
+        message: 'Your message could not be sent. Please try again or use the GitHub link instead.',
       });
     } finally {
       setIsSending(false);
@@ -76,7 +78,7 @@ export default function ContactSection() {
           <span className="eyebrow">HAVE AN IDEA?</span>
           <h2>Let's connect<span>.</span></h2>
         </div>
-        <p>For opportunities, collaborations, project discussions, or just to say hello.</p>
+        <p>Open to opportunities in software development, AI engineering, meaningful collaborations and innovative projects.</p>
       </header>
 
       <div className="contact-cards">
@@ -90,7 +92,7 @@ export default function ContactSection() {
             <h3>Find me online</h3>
           </div>
           <div className="social-pills" aria-label="Social profiles">
-            {contactSocialLinks.map(({ label, href }) => href ? (
+            {contactSocialLinks.map(({ label, href }) => (
               <a
                 className="social-pill"
                 href={href}
@@ -102,15 +104,10 @@ export default function ContactSection() {
                 {label}
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-            ) : (
-              <span className="social-pill social-pill-unavailable" key={label} aria-label={`${label} profile link not provided`}>
-                {label}
-                <span className="social-link-pending" aria-hidden="true">—</span>
-              </span>
             ))}
           </div>
           <div className="social-card-foot">
-            <span className="social-card-mark" aria-hidden="true">ARP<span>.</span></span>
+            <img className="social-card-mark" src={brandLogo} alt="" aria-hidden="true" />
             <span className="mono">DESIGN · CODE · CURIOSITY</span>
           </div>
         </motion.article>
@@ -128,23 +125,23 @@ export default function ContactSection() {
             <div className="contact-form-row">
               <label className="contact-field">
                 <span>Name</span>
-                <input name="name" type="text" placeholder="Your name" autoComplete="name" required />
+                <input name="name" type="text" placeholder="Your name" autoComplete="name" maxLength={120} required />
               </label>
               <label className="contact-field">
                 <span>Email</span>
-                <input name="email" type="email" placeholder="you@example.com" autoComplete="email" required />
+                <input name="email" type="email" placeholder="you@example.com" autoComplete="email" maxLength={254} required />
               </label>
             </div>
             <label className="contact-field">
               <span>Subject</span>
-              <input name="subject" type="text" placeholder="What would you like to discuss?" required />
+              <input name="subject" type="text" placeholder="What would you like to discuss?" maxLength={160} required />
             </label>
             <label className="contact-field">
               <span>Message</span>
-              <textarea name="message" placeholder="Tell me about your idea..." rows={4} required />
+              <textarea name="message" placeholder="Tell me about your idea..." rows={4} maxLength={5000} required />
             </label>
             <div className="contact-form-bottom">
-              <button className="contact-submit" type="submit" disabled={isSending}>
+              <button className="contact-submit" type="submit" disabled={isSending} aria-busy={isSending}>
                 {isSending ? 'Sending...' : 'Send message'}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </button>
@@ -152,8 +149,8 @@ export default function ContactSection() {
                 {submission && (
                   <motion.p
                     className={`contact-feedback ${submission.type}`}
-                    role="status"
-                    aria-live="polite"
+                    role={submission.type === 'error' ? 'alert' : 'status'}
+                    aria-live={submission.type === 'error' ? 'assertive' : 'polite'}
                     key={submission.type + submission.message}
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -167,8 +164,9 @@ export default function ContactSection() {
               </AnimatePresence>
             </div>
             {!isEmailConfigured && (
-              <p className="contact-config-note">
-                Form delivery is not configured yet. Add the EmailJS environment values to enable sending.
+              <p className="contact-fallback">
+                Message delivery is temporarily unavailable. Please contact me through{' '}
+                <a href={contactSocialLinks[0].href} target="_blank" rel="noopener noreferrer">GitHub</a>.
               </p>
             )}
           </form>

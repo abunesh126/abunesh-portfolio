@@ -19,22 +19,26 @@ npm run build
 npm run preview
 ```
 
+## Tests
+```bash
+npm test
+```
+
 ## Where to edit your content
-- `src/data/site.ts` — name, role, intro, social links, featured projects, skills/capabilities.
-- `public/assets/images/` — add your own portrait and project images.
-- `public/assets/profile/profile.webp` — optional portrait for the Home hero; a branded placeholder appears if it is absent.
-- `public/assets/Abunesh-RP-Resume.pdf` — add your resume using this exact filename, or change `resumeUrl` in `src/data/site.ts`.
-- `src/data/site.ts` — update the `contactSocialLinks` URLs when Instagram, X/Twitter, or YouTube profile links are ready.
+- `src/data/site.ts` — name, role, social links, and contact profiles.
+- `src/assets/profile/Abunesh.jpg` — profile photo used in the Home hero.
+- `src/assets/profile/logo.svg` — brand logo used in the Navbar, contact card, and Footer.
+- `public/resume/Abunesh_RP_20-resume.pdf` — downloadable resume linked from the Navbar.
+- `src/data/site.ts` — profile identity and verified social links shown in the Navbar, contact section, and footer.
 - `src/styles/global.css` — colours, typography, layout, responsive styles.
 
 ## Contact form setup
 Copy `.env.example` to `.env.local` and provide `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY` from your EmailJS account. The EmailJS template should use the variables `from_name`, `reply_to`, `subject`, and `message`. Restart Vite after changing environment values. Until all three values are configured, the form clearly reports that sending is unavailable.
 
 ## Current scope
-This first delivery contains the shared foundation and the Home page only. The About, Education, Skills, full Projects, GitHub Activity, and Contact pages/sections are intentionally not filled out yet; we will design and implement those one at a time. The current contact CTA uses an email link. EmailJS form integration will be added when we build the Contact page.
+The portfolio has a Home page (`/`), an About page (`/about`) with an introduction and achievement milestones, and a Contact section below the Home hero. The Navbar's Contact link and the legacy `/contact` URL take visitors directly to that section. The Navbar and Footer are shared across the experience.
 
-## Important sample content
-Some text and links are placeholders. Replace the public email, social links, resume file, and any project wording before deployment. Project descriptions are editable in `src/data/site.ts`.
+Only verified social-profile links are displayed. Add other profiles to `src/data/site.ts` once their URLs have been confirmed.
 
 ## Design notes
 - Three theme modes: Auto, Dark, and Light. Preference is saved in local storage.
