@@ -1,0 +1,134 @@
+/* Shared editorial composition. Section styles own their internal layouts. */
+:root {
+  --editorial-width: 1240px;
+  --editorial-gutter: clamp(20px, 4vw, 64px);
+  --editorial-inset: max(var(--editorial-gutter), calc((100% - var(--editorial-width)) / 2));
+  --editorial-space: clamp(44px, 6vw, 88px);
+  --editorial-heading-gap: clamp(22px, 3.5vw, 44px);
+  --editorial-serif: Georgia, serif;
+  --editorial-display: clamp(43px, 7vw, 92px);
+  --editorial-section: clamp(34px, 4.6vw, 56px);
+  --editorial-subheading: clamp(26px, 3vw, 36px);
+  --editorial-content: clamp(23px, 2.5vw, 32px);
+  --editorial-body: clamp(16px, 1.3vw, 18px);
+  --editorial-label: 14px;
+  --editorial-meta: 12px;
+  --editorial-leading: 1.65;
+  --editorial-measure: 66ch;
+  --editorial-radius: 6px;
+  --editorial-control: 44px;
+  --editorial-icon: 16px;
+  --editorial-landscape: 16 / 10;
+  --editorial-transition: 160ms ease;
+  --editorial-overlay: rgb(0 0 0 / .66);
+  --editorial-error: #f0a69b;
+  --editorial-success: #a8c8ac;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --editorial-error: #a13124;
+  --editorial-success: #346043;
+  color-scheme: light;
+}
+
+.section-shell,
+.editorial-hero.section-shell,
+.about-page.section-shell {
+  width: min(var(--editorial-width), calc(100% - 2 * var(--editorial-gutter)));
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.site-header { padding-inline: var(--editorial-inset); }
+.site-header .nav-links a, .resume-link { font-size: var(--editorial-label); }
+.site-header .resume-link, .theme-options button { min-height: var(--editorial-control); }
+
+.about-page.section-shell,
+.background-page.section-shell,
+.projects-section.section-shell,
+.github-section.section-shell,
+.contact-page.section-shell {
+  border-radius: 0;
+  border-block-start: 1px solid var(--line);
+  padding: var(--editorial-space) 0;
+}
+
+.contact-page.section-shell { min-height: calc(100svh - var(--site-header-height)); }
+.contact-section, .contact-card, :root[data-theme="light"] .contact-card { background: var(--bg); box-shadow: none; }
+.contact-card { border-radius: var(--editorial-radius); }
+.contact-heading { margin-bottom: var(--editorial-heading-gap); }
+.contact-heading > p { align-self: end; }
+
+.background-page-heading, .projects-heading, .github-heading { padding-bottom: var(--editorial-heading-gap); }
+.background-page-heading h2, .projects-heading h2, .github-heading h2,
+.project-study-heading h1, .contact-heading h2 {
+  font: 400 var(--editorial-display)/1.02 var(--editorial-serif);
+  letter-spacing: -.055em;
+  overflow-wrap: break-word;
+}
+.about-copy h1, .about-copy h2, .background-section > h3 { font-size: var(--editorial-section); }
+.about-copy h1 em, .about-copy h2 em,
+.background-page-heading em, .background-section > h3 em, .projects-heading em, .github-heading em {
+  color: var(--gold-text);
+}
+.about-section-heading h2, .github-panel h3, .project-study-body h2 { font-size: var(--editorial-subheading); }
+.featured-project h3, .education-entry h4, .certificate-entry h4, .contact-card-heading h3 {
+  font: 400 var(--editorial-content)/1.15 var(--editorial-serif);
+  letter-spacing: -.025em;
+}
+
+.about-copy > p:not(.about-name):not(.about-roles),
+.background-page-heading p, .education-entry p:not(.education-dates), .education-entry ul,
+.projects-heading p, .project-description, .project-study-body p:not(.project-stack),
+.github-heading p, .github-method, .contact-heading > p {
+  font-size: var(--editorial-body);
+  line-height: var(--editorial-leading);
+  max-width: var(--editorial-measure);
+}
+.about-portrait img { aspect-ratio: 4 / 5; }
+.education-photo, .project-media { aspect-ratio: var(--editorial-landscape); }
+.project-study figure .project-media img { object-fit: contain; }
+.project-study { padding-block: var(--editorial-space); }
+.project-study-body { max-width: min(100%, 740px); }
+.project-study-body section { padding-block: var(--editorial-heading-gap); }
+
+.project-stack, .project-study figcaption, .github-stat-scope, .github-activity-list time,
+.achievement-meta, .achievement-description, .footer-note, .copyright, .contact-fallback,
+.editorial-copy .eyebrow, .editorial-index, .signature-services, .signature-role {
+  font-size: var(--editorial-meta);
+}
+.editorial-copy .eyebrow { letter-spacing: .085em; }
+.editorial-copy p { font-size: var(--editorial-body); line-height: var(--editorial-leading); }
+.contact-field, .contact-submit, .project-actions a, .projects-profile-link a,
+.github-profile a, .project-back, .certificate-trigger, .certificate-expand button,
+.certificate-preview-actions a, .background-close, .resume-controls button,
+.resume-controls a, .resume-confirmation button { font-size: var(--editorial-label); }
+.contact-field input, .contact-field textarea { font-size: 16px; border-radius: var(--editorial-radius); }
+.contact-submit, .github-year select, .certificate-filter select { min-height: var(--editorial-control); }
+.github-year select, .certificate-filter select, .skill-tile, .achievement-card { border-radius: var(--editorial-radius); }
+.contact-feedback.success { color: var(--editorial-success); }
+.contact-feedback.error { color: var(--editorial-error); }
+.background-dialog, .resume-confirmation { border-radius: var(--editorial-radius); background: var(--surface); }
+.background-dialog::backdrop, .resume-confirmation::backdrop { background: var(--editorial-overlay); }
+.background-dialog h2, .resume-confirmation h3 { font: 400 var(--editorial-content)/1.15 var(--editorial-serif); }
+.background-dialog p:not(.eyebrow), .background-dialog li, .resume-confirmation p { font-size: 16px; line-height: var(--editorial-leading); }
+.resume-toolbar { padding-inline: var(--editorial-inset); }
+.resume-controls svg, .project-actions svg, .certificate-trigger svg, .github-profile svg {
+  width: var(--editorial-icon);
+  height: var(--editorial-icon);
+  stroke-width: 1.6;
+}
+:where(.site-header, .project-study, .background-page, .projects-section, .github-section, .contact-page, .resume-preview) :is(a,button,input,textarea,select):focus-visible {
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .site-header .nav-links { padding-inline: var(--editorial-gutter); }
+}
+
+@media (max-width: 680px) {
+  .editorial-copy .eyebrow, .signature-services { font-size: 10px; }
+  .editorial-copy p { font-size: 14px; }
+  .contact-heading > p { text-align: left; }
+}

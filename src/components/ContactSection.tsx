@@ -1,7 +1,6 @@
 import { ArrowUpRight, CheckCircle2, ExternalLink } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import brandLogo from '../assets/profile/logo.svg';
 import { contactSocialLinks, profile } from '../data/site';
 
 type SubmissionState =
@@ -110,7 +109,6 @@ export default function ContactSection() {
             ))}
           </div>
           <div className="social-card-foot">
-            <img className="social-card-mark" src={brandLogo} alt="" aria-hidden="true" />
             <span className="mono">DESIGN · CODE · CURIOSITY</span>
           </div>
         </article>
