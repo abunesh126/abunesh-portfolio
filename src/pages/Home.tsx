@@ -4,6 +4,7 @@ import AboutSection from '../components/about/AboutSection';
 import Education from '../components/background/Education';
 import ContactSection from '../components/ContactSection';
 import ProjectsSection from '../components/projects/ProjectsSection';
+import GitHubContributions from '../components/github/GitHubContributions';
 import { profile } from '../data/site';
 
 export default function Home() {
@@ -62,6 +63,7 @@ export default function Home() {
       <AboutSection headingLevel="h2" />
       <Education />
       <ProjectsSection />
+      <GitHubContributions />
       <ContactSection />
     </>
   );

@@ -41,7 +41,17 @@ Use a fixed recipient and the authenticated Gmail sender in the EmailJS dashboar
 The homepage is the canonical page because it includes the About and Contact content. The existing `/about` route remains accessible. If the production hostname changes, update the canonical, social metadata and structured data in `index.html`, and the URLs in `public/robots.txt` and `public/sitemap.xml`.
 
 ## Current scope
-The homepage scrolls through Home, About, Education, Projects, Contact and the footer. The dedicated About page (`/about`) and project case studies (`/projects/:slug`) share the navbar and footer. The old `/background` and `/education` URLs redirect to `/#education`, and `/contact` redirects to `/#contact`.
+The homepage scrolls through Home, About, Education, Projects, GitHub Contributions, Contact and the footer. The dedicated About page (`/about`) and project case studies (`/projects/:slug`) share the navbar and footer. The old `/background` and `/education` URLs redirect to `/#education`, and `/contact` redirects to `/#contact`.
+
+### GitHub Contributions
+
+Put `GITHUB_USERNAME=abunesh126` and `GITHUB_TOKEN` in the ignored `.env.local` file. Use a credential limited to public information. For a fine-grained token, select public repositories only with read-only public metadata access. The handler rejects classic tokens granted `repo`, `read:user` or `user` because those scopes can broaden visibility. Keep the token out of `VITE_` variables, frontend files and Git.
+
+`npm run dev` and `npm run preview` both serve `GET /api/github?year=2026` through the same handler as the Vercel function. Restart the server after changing the environment. For an approved Vercel deployment, enter both variables in the server-side project environment and deploy a fresh build.
+
+Calendar totals, commit and issue contributions, and repositories with commit contributions cover the selected UTC calendar year through the date shown. Pull requests count public PRs opened by the account in that period. The current streak allows yesterday as the last active day if today is still empty. For earlier years, the ending streak is calculated at the end of the displayed period. The trend shows the last 30 reported days in the selected period.
+
+Repository counts, stars and language shares use owned public repositories and exclude forks. Each language share is its byte count across those repositories divided by the sum of language bytes. The five most recent available public events are independent of the selected year. GitHub's Events API can omit older events or show new activity after a delay. Successful responses are cached for about one hour, and unavailable responses display a retry state.
 
 Edit `src/data/projects.ts` to replace the five sample entries with real project information. The first five entries marked `featured` appear on the homepage. Set `coverImage` and `imageAlt` together when supplying a cover, and set `src` and `alt` for each supplied case-study screenshot. Fill in `liveUrl`, `githubUrl` or `caseStudy` to show the corresponding action.
 
