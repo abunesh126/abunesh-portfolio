@@ -103,6 +103,8 @@ export default function App() {
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/education" element={<Navigate to="/#education" replace />} />
+          <Route path="/background" element={<Navigate to="/#education" replace />} />
           <Route path="/projects" element={<Navigate to="/#projects" replace />} />
           <Route path="/projects/:slug" element={<ProjectCaseStudy />} />
           <Route path="/contact" element={<Navigate to="/#contact" replace />} />

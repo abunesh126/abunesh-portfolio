@@ -1,6 +1,7 @@
 import { ArrowDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import AboutSection from '../components/about/AboutSection';
+import Education from '../components/background/Education';
 import ContactSection from '../components/ContactSection';
 import ProjectsSection from '../components/projects/ProjectsSection';
 import { profile } from '../data/site';
@@ -59,6 +60,7 @@ export default function Home() {
         </div>
       </section>
       <AboutSection headingLevel="h2" />
+      <Education />
       <ProjectsSection />
       <ContactSection />
     </>

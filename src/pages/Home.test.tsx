@@ -38,11 +38,12 @@ describe('portfolio page rendering', () => {
     expect(html.match(/class="achievement-card"/g)).toHaveLength(3);
   });
 
-  it('shows five featured entries between About and Contact, with only configured actions', () => {
+  it('shows Education after About and five featured entries before Contact, with only configured actions', () => {
     const html = renderToStaticMarkup(<MemoryRouter><Home /></MemoryRouter>);
 
     expect(html.match(/class="featured-project"/g)).toHaveLength(5);
-    expect(html.indexOf('id="about"')).toBeLessThan(html.indexOf('id="projects"'));
+    expect(html.indexOf('id="about"')).toBeLessThan(html.indexOf('id="education"'));
+    expect(html.indexOf('id="education"')).toBeLessThan(html.indexOf('id="projects"'));
     expect(html.indexOf('id="projects"')).toBeLessThan(html.indexOf('id="contact"'));
     expect(html.match(/Case Study for Project/g)).toHaveLength(5);
     expect(html).not.toContain('Live Demo for Project');

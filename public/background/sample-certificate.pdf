@@ -1,0 +1,40 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 640 480] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 304 >>
+stream
+0.93 0.91 0.85 rg 0 0 640 480 re f
+0.57 0.47 0.31 RG 1 w 20 20 600 440 re S
+0.27 0.21 0.14 rg BT /F1 13 Tf 252 307 Td (SAMPLE DOCUMENT) Tj ET
+0.15 0.13 0.10 rg BT /F2 38 Tf 190 244 Td (Certificate Alpha) Tj ET
+0.27 0.21 0.14 rg BT /F1 13 Tf 161 193 Td (Placeholder for a future credential preview.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000606 00000 n 
+0000000676 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+748
+%%EOF

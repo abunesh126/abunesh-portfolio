@@ -39,9 +39,16 @@ Copy `.env.example` to `.env.local` and provide `VITE_EMAILJS_SERVICE_ID`, `VITE
 The homepage is the canonical page because it includes the About and Contact content. The existing `/about` route remains accessible. If the production hostname changes, update the canonical, social metadata and structured data in `index.html`, and the URLs in `public/robots.txt` and `public/sitemap.xml`.
 
 ## Current scope
-The homepage includes About, Projects and Contact. The dedicated About page (`/about`), project case studies (`/projects/:slug`) and legacy Contact redirect (`/contact`) share the navbar and footer.
+The homepage scrolls through Home, About, Education, Projects, Contact and the footer. The dedicated About page (`/about`) and project case studies (`/projects/:slug`) share the navbar and footer. The old `/background` and `/education` URLs redirect to `/#education`, and `/contact` redirects to `/#contact`.
 
 Edit `src/data/projects.ts` to replace the five sample entries with real project information. The first five entries marked `featured` appear on the homepage. Set `coverImage` and `imageAlt` together when supplying a cover, and set `src` and `alt` for each supplied case-study screenshot. Fill in `liveUrl`, `githubUrl` or `caseStudy` to show the corresponding action.
+
+### Education section sample content
+
+- Edit `src/data/education.ts` in reverse chronological order. The first entry uses the lead layout. Supply `photo: { src, alt }` when an institution picture is available.
+- Edit `src/data/skills.ts` to change the technologies, categories and learning summaries. Technology marks are served locally from `public/background/logos`. Devicon provides the artwork except for Qdrant, which uses Simple Icons. Their notices are included alongside the SVGs. Add an optional array of related project slugs as the final value in a skill entry to link existing case studies.
+- Edit `src/data/certificates.ts` to replace the sample credentials. Set `document` to an image or PDF asset and supply an optional `thumbnail` for a PDF. Set a real `verificationUrl` to show the verification action. Up to four featured entries appear initially, with all entries available through the expandable gallery.
+- Place local media in `public/background` and reference it with `/background/filename`. Replace the introduction and set `sample` to `false` in `src/data/background.ts` once all information has been verified.
 
 Only verified social-profile links are displayed. Add other profiles to `src/data/site.ts` once their URLs have been confirmed.
 

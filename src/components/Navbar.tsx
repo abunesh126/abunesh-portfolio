@@ -7,6 +7,7 @@ import ThemeControl from './ThemeControl';
 const links = [
   { label: 'Home', id: 'home' },
   { label: 'About', id: 'about' },
+  { label: 'Education', id: 'education' },
   { label: 'Projects', id: 'projects' },
   { label: 'Contact', id: 'contact' },
 ];
