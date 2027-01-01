@@ -1,0 +1,221 @@
+.projects-section,
+.project-study {
+  padding-block: clamp(48px, 7vw, 96px);
+  overflow-wrap: anywhere;
+}
+
+.projects-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  align-items: end;
+  gap: 16px 48px;
+  padding-bottom: clamp(22px, 4vw, 44px);
+}
+
+.projects-heading h2,
+.project-study-heading h1 {
+  margin: 0;
+  font: 400 clamp(48px, 7vw, 92px)/.98 Georgia, serif;
+  letter-spacing: -.06em;
+}
+
+.projects-heading em {
+  color: var(--gold-text);
+  font-weight: 400;
+}
+
+.projects-heading p,
+.project-description,
+.project-study-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.featured-projects {
+  border-block-start: 1px solid var(--line);
+}
+
+.featured-project {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  grid-template-areas: "media copy";
+  align-items: center;
+  gap: clamp(22px, 5vw, 78px);
+  padding-block: clamp(24px, 4vw, 52px);
+  border-block-end: 1px solid var(--line);
+}
+
+.featured-project:nth-child(even) {
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  grid-template-areas: "copy media";
+}
+
+.featured-project > .project-media {
+  grid-area: media;
+}
+
+.featured-project-copy {
+  grid-area: copy;
+  min-width: 0;
+  max-width: 27rem;
+}
+
+.project-media {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.project-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.project-media-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.project-kicker {
+  margin: 0 0 11px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.project-kicker span {
+  margin-inline: .35em;
+}
+
+.featured-project h3,
+.project-study-body h2 {
+  margin: 0 0 12px;
+  font: 400 clamp(30px, 3.6vw, 48px)/1.05 Georgia, serif;
+  letter-spacing: -.045em;
+}
+
+.project-stack {
+  margin: 15px 0 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-actions a,
+.projects-profile-link a,
+.project-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--gold-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line-strong);
+}
+
+.project-actions a:hover,
+.projects-profile-link a:hover,
+.project-back:hover {
+  text-decoration-color: currentColor;
+}
+
+.project-actions svg,
+.projects-profile-link svg,
+.project-back svg {
+  flex: none;
+}
+
+.projects-profile-link {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.project-study-heading {
+  margin-bottom: 30px;
+}
+
+.project-back {
+  margin-bottom: 24px;
+}
+
+.project-study-heading .project-description {
+  max-width: 58ch;
+  margin-top: 16px;
+}
+
+.project-study > .project-media {
+  max-width: 960px;
+}
+
+.project-study-body {
+  max-width: 760px;
+  margin: clamp(30px, 5vw, 64px) auto 0;
+}
+
+.project-study-body section {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(22px, 3.5vw, 38px);
+}
+
+.project-study-body h2 {
+  font-size: clamp(25px, 3vw, 38px);
+}
+
+.project-study-body .project-stack {
+  font-size: 12px;
+}
+
+.project-study-screenshots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.project-study figure {
+  margin: 0;
+}
+
+.project-study figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  .projects-heading,
+  .project-study-screenshots {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-project,
+  .featured-project:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "media" "copy";
+  }
+}

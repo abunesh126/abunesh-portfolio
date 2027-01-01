@@ -4,6 +4,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
 import About from './About';
+import ProjectActions from '../components/projects/ProjectActions';
+import { projects } from '../data/projects';
 
 describe('portfolio page rendering', () => {
   it('presents the engineering direction and contact invitation on Home', () => {
@@ -34,6 +36,33 @@ describe('portfolio page rendering', () => {
     expect(html).toContain('Smart India Hackathon');
     expect(html).toContain('SNS App-thon');
     expect(html.match(/class="achievement-card"/g)).toHaveLength(3);
+  });
+
+  it('shows five featured entries between About and Contact, with only configured actions', () => {
+    const html = renderToStaticMarkup(<MemoryRouter><Home /></MemoryRouter>);
+
+    expect(html.match(/class="featured-project"/g)).toHaveLength(5);
+    expect(html.indexOf('id="about"')).toBeLessThan(html.indexOf('id="projects"'));
+    expect(html.indexOf('id="projects"')).toBeLessThan(html.indexOf('id="contact"'));
+    expect(html.match(/Case Study for Project/g)).toHaveLength(5);
+    expect(html).not.toContain('Live Demo for Project');
+    expect(html).not.toContain('GitHub source for Project');
+  });
+
+  it('renders supplied source and demo links without requiring a case study', () => {
+    const project = {
+      ...projects[0],
+      caseStudy: undefined,
+      githubUrl: 'https://example.test/source',
+      liveUrl: 'https://example.test/demo',
+    };
+    const html = renderToStaticMarkup(
+      <MemoryRouter><ProjectActions project={project} includeCaseStudy /></MemoryRouter>,
+    );
+
+    expect(html).toContain('href="https://example.test/source"');
+    expect(html).toContain('href="https://example.test/demo"');
+    expect(html).not.toContain('Case Study');
   });
 
 });

@@ -39,7 +39,9 @@ Copy `.env.example` to `.env.local` and provide `VITE_EMAILJS_SERVICE_ID`, `VITE
 The homepage is the canonical page because it includes the About and Contact content. The existing `/about` route remains accessible. If the production hostname changes, update the canonical, social metadata and structured data in `index.html`, and the URLs in `public/robots.txt` and `public/sitemap.xml`.
 
 ## Current scope
-The portfolio has a Home page (`/`), an About page (`/about`) with an introduction and achievement milestones, and a Contact section below the Home hero. The Navbar's Contact link and the legacy `/contact` URL take visitors directly to that section. The Navbar and Footer are shared across the experience.
+The homepage includes About, Projects and Contact. The dedicated About page (`/about`), project case studies (`/projects/:slug`) and legacy Contact redirect (`/contact`) share the navbar and footer.
+
+Edit `src/data/projects.ts` to replace the five sample entries with real project information. The first five entries marked `featured` appear on the homepage. Set `coverImage` and `imageAlt` together when supplying a cover, and set `src` and `alt` for each supplied case-study screenshot. Fill in `liveUrl`, `githubUrl` or `caseStudy` to show the corresponding action.
 
 Only verified social-profile links are displayed. Add other profiles to `src/data/site.ts` once their URLs have been confirmed.
 

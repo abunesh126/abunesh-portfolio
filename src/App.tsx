@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-r
 import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ProjectCaseStudy from './components/projects/ProjectCaseStudy';
 import About from './pages/About';
 import Home from './pages/Home';
 
@@ -40,7 +41,8 @@ function ScrollExperience() {
     previousLocationKey.current = location.key;
 
     let frame = 0;
-    frame = requestAnimationFrame(() => {
+    let cancelled = false;
+    const restoreScroll = () => {
       const savedPosition = navigationType === 'POP'
         ? sessionStorage.getItem(`arp-scroll-${location.key}`)
         : null;
@@ -59,19 +61,31 @@ function ScrollExperience() {
       if (sectionId) {
         const target = document.getElementById(sectionId);
         if (target) {
-          const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 70;
-          const scrollOffset = headerHeight + (document.querySelector('.site-header')?.getBoundingClientRect().top ?? 0) + 12;
+          const scrollOffset = (document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 70) + 12;
+          const top = target.getBoundingClientRect().top + window.scrollY - scrollOffset;
           if (navigationType === 'PUSH') target.focus({ preventScroll: true });
-          if (lenisRef.current) lenisRef.current.scrollTo(target, { offset: -scrollOffset });
-          else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - scrollOffset, behavior: 'auto' });
+          if (lenisRef.current) lenisRef.current.scrollTo(top, { immediate: navigationType !== 'PUSH' });
+          else window.scrollTo({ top, behavior: 'auto' });
         }
       } else if (lenisRef.current) {
         lenisRef.current.scrollTo(0, { immediate: true });
       } else {
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
-    });
-    return () => cancelAnimationFrame(frame);
+    };
+    const scheduleScroll = () => {
+      if (!cancelled) frame = requestAnimationFrame(restoreScroll);
+    };
+    if (location.hash && navigationType !== 'PUSH') {
+      // Font metrics can move an anchor past the fixed header on a direct visit.
+      document.fonts.ready.then(scheduleScroll);
+    } else {
+      scheduleScroll();
+    }
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
   }, [location.key, location.hash, location.state, navigationType]);
 
   return null;
@@ -89,6 +103,8 @@ export default function App() {
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Navigate to="/#projects" replace />} />
+          <Route path="/projects/:slug" element={<ProjectCaseStudy />} />
           <Route path="/contact" element={<Navigate to="/#contact" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

@@ -7,6 +7,7 @@ import ThemeControl from './ThemeControl';
 const links = [
   { label: 'Home', id: 'home' },
   { label: 'About', id: 'about' },
+  { label: 'Projects', id: 'projects' },
   { label: 'Contact', id: 'contact' },
 ];
 export default function Navbar() {
@@ -18,6 +19,10 @@ export default function Navbar() {
   useEffect(() => {
     if (location.pathname === '/about') {
       setActiveSection('about');
+      return;
+    }
+    if (location.pathname.startsWith('/projects')) {
+      setActiveSection('projects');
       return;
     }
 
