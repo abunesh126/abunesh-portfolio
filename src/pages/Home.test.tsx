@@ -21,7 +21,9 @@ describe('portfolio page rendering', () => {
     expect(html).toContain('Milestones &amp; achievements');
     expect(html).toContain('NCCI');
     expect(html).toContain('Open to opportunities in software development');
-    expect(html).not.toContain('linkedin.com');
+    expect(html).toContain('href="https://www.linkedin.com/in/abunesh-r-p-803677278/"');
+    expect(html).toContain('href="https://www.instagram.com/abunesh.dev/"');
+    expect(html).toContain('href="https://www.youtube.com/@abuneshgaming"');
   });
 
   it('renders the dedicated About page with one primary heading and verified milestones', () => {

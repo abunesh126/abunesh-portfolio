@@ -95,7 +95,7 @@ export default function ContactSection() {
             <h3>Find me online</h3>
           </div>
           <div className="social-pills" aria-label="Social profiles">
-            {contactSocialLinks.map(({ label, href }) => (
+            {contactSocialLinks.map(({ label, href, icon }) => (
               <a
                 className="social-pill"
                 href={href}
@@ -103,9 +103,9 @@ export default function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${label} profile (opens in a new tab)`}
+                title={label}
               >
-                {label}
-                <ArrowUpRight size={14} aria-hidden="true" />
+                <span className="contact-social-icon" aria-hidden="true" style={{ maskImage: `url(/social/${icon}.svg)` }} />
               </a>
             ))}
           </div>

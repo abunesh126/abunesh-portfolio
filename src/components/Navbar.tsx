@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { profile } from '../data/site';
 import brandLogo from '../assets/profile/logo.svg';
 import ThemeControl from './ThemeControl';
+import ResumePreview from './ResumePreview';
 const links = [
   { label: 'Home', id: 'home' },
   { label: 'About', id: 'about' },
@@ -13,6 +14,7 @@ const links = [
 ];
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const location = useLocation();
@@ -81,7 +83,7 @@ export default function Navbar() {
         <div className="nav-actions">
           <ThemeControl />
           {profile.resumeUrl
-            ? <a className="resume-link" href={profile.resumeUrl} download>Resume <ArrowUpRight size={15} /></a>
+            ? <button type="button" className="resume-link" aria-haspopup="dialog" onClick={() => { setOpen(false); setResumeOpen(true); }}>Resume <ArrowUpRight size={15} aria-hidden="true" /></button>
             : <span className="resume-link resume-unavailable" aria-disabled="true" title="Resume PDF is not available yet">Resume <ArrowUpRight size={15} /></span>}
         </div>
         <button
@@ -99,6 +101,7 @@ export default function Navbar() {
           {open ? <X /> : <Menu />}
         </button>
       </header>
+      {resumeOpen && <ResumePreview url={profile.resumeUrl} onClose={() => setResumeOpen(false)} />}
     </>
   );
 }

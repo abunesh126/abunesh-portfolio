@@ -364,6 +364,10 @@ html{scroll-padding-top:calc(var(--site-header-height) + 12px)}
 .contact-field input:focus-visible,.contact-field textarea:focus-visible{outline:2px solid var(--gold-text);outline-offset:2px}
 .contact-feedback:empty{position:absolute}
 .contact-honeypot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.social-pills{display:grid;grid-template-columns:repeat(3,60px);gap:12px}
+.social-pills .social-pill{width:60px;height:60px;padding:0}
+.contact-social-icon{width:29px;height:29px;background:currentColor;mask-position:center;mask-repeat:no-repeat;mask-size:contain}
+.social-pills .social-pill:hover{color:var(--gold-text)}
 .contact-fallback{font-size:12px}
 .editorial-hero{
   padding-top:clamp(36px,6vw,82px);

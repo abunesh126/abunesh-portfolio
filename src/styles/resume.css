@@ -1,0 +1,37 @@
+button.resume-link { background: transparent; cursor: pointer; }
+html:has(.resume-preview[open]) { overflow: hidden; }
+.resume-preview {
+  box-sizing: border-box;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  inset: 0; margin: 0; padding: 0; border: 0;
+  color: var(--text); background: var(--bg);
+  overflow: hidden;
+}
+.resume-preview[open] { display: flex; flex-direction: column; }
+.resume-toolbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 8px 24px; padding: 12px clamp(12px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.resume-toolbar h2 { margin: 0; font: 400 24px Georgia, serif; }
+.resume-controls, .resume-confirm-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.resume-controls span { min-width: 40px; text-align: center; font-size: 12px; }
+.resume-controls button, .resume-controls a, .resume-confirmation button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 42px; min-width: 42px; padding: 6px 10px; border: 1px solid var(--line-strong);
+  border-radius: 5px; background: var(--surface); color: var(--text); font-size: 12px; cursor: pointer;
+}
+.resume-controls button:disabled { opacity: .5; cursor: default; }
+.resume-document { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: clamp(12px, 3vw, 30px); }
+.resume-document > p { text-align: center; color: var(--muted); }
+.resume-pages { margin-inline: auto; }
+.resume-pages canvas { width: 100%; height: auto; display: block; margin-bottom: 14px; background: white; }
+.resume-confirmation {
+  width: min(440px, calc(100% - 28px)); max-width: none; padding: 24px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: 7px;
+}
+.resume-confirmation::backdrop { background: rgba(0,0,0,.65); }
+.resume-confirmation h3 { margin: 0 45px 10px 0; font: 400 27px Georgia, serif; }
+.resume-confirmation p { color: var(--muted); line-height: 1.55; font-size: 14px; }
+.resume-confirmation .resume-confirm-close { position: absolute; top: 12px; right: 12px; }
+.resume-confirmation .resume-confirm-download { background: var(--gold); color: var(--accent-contrast); font-weight: 600; }
